@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#9a4f1f"><title>VRJ Messenger</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css"></head><body>
+<main id="home" class="screen on">
+ <header><img src="icon-192.png" alt="" width="56" height="56"><h1>VRJ Messenger</h1><p>Private chat for two. Leave, and it’s gone.</p></header>
+ <div id="menu"><button class="btn" data-go="create">Create chat</button><button class="btn alt" data-go="join">Join chat</button></div>
+ <div id="create" hidden><input id="cname" placeholder="Full name" maxlength="40" autocomplete="off"><button class="btn" id="doCreate">Create</button><button class="link back">Back</button></div>
+ <div id="join" hidden><input id="jname" placeholder="Full name" maxlength="40" autocomplete="off"><input id="jcode" placeholder="5-digit code" inputmode="numeric" maxlength="5" autocomplete="off"><button class="btn" id="doJoin">Join</button><button class="link back">Back</button></div>
+ <div id="wait" hidden><p>Share this code with one person</p><output id="code"></output><button class="btn alt" id="copy">Copy code</button><p class="dim">Waiting for them to join. Keep this screen open.</p><button class="link back">Cancel</button></div>
+ <div id="ask" hidden><p><b id="who"></b> wants to join</p><button class="btn" id="yes">Accept</button><button class="btn alt" id="no">Reject</button></div>
+ <p id="msg" role="status"></p>
+ <footer>Powered by <b>VRJ</b><a href="mailto:sachinvisharaj@gmail.com">Contact developer<br>sachinvisharaj@gmail.com</a></footer>
+</main>
+<main id="chat" class="screen">
+ <div class="bar"><button id="leave" aria-label="Leave chat">‹</button><div><b id="peerName"></b><small id="state">Connected</small></div></div>
+ <div id="list" aria-live="polite"></div>
+ <form id="form"><label class="clip" aria-label="Send photo or file">＋<input type="file" id="file" hidden></label><input id="text" placeholder="Message" maxlength="4000" autocomplete="off"><button>Send</button></form>
+</main>
+<script src="peerjs.min.js"></script><script src="app.js"></script></body></html>
